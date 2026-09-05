@@ -422,5 +422,28 @@ document.addEventListener('DOMContentLoaded', () => {
     qualityRange.addEventListener('input', () => {
       qualityRangeVal.textContent = `${Math.round(qualityRange.value * 100)}%`;
     });
+
+    // Close modal on backdrop tap
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) {
+        settingsModal.classList.remove('open');
+      }
+    });
   }
+
+  // 10. Mobile Screen Resize & Orientation Change Handlers
+  window.addEventListener('resize', () => {
+    if (overlay && overlay.isRunning) {
+      overlay.render();
+    }
+  });
+
+  window.addEventListener('orientationchange', () => {
+    // Delay slightly to let browser viewport layout settle
+    setTimeout(() => {
+      if (overlay && overlay.isRunning) {
+        overlay.render();
+      }
+    }, 250);
+  });
 });

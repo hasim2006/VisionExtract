@@ -82,12 +82,14 @@ class CameraManager {
     } else {
       constraints.video.facingMode = { ideal: targetFacingMode };
       this.state.facingMode = targetFacingMode;
+      this.state.deviceId = null;
     }
 
     try {
       this.stream = await navigator.mediaDevices.getUserMedia(constraints);
       this.video.srcObject = this.stream;
       this.video.setAttribute('playsinline', 'true');
+      this.video.setAttribute('webkit-playsinline', 'true');
       this.video.setAttribute('autoplay', 'true');
       this.video.muted = true;
 
@@ -96,9 +98,15 @@ class CameraManager {
       // Retrieve track settings
       const videoTrack = this.stream.getVideoTracks()[0];
       if (videoTrack) {
-        const settings = videoTrack.getSettings ? videoTrack.getSettings() : {};
-        if (settings.deviceId) this.state.deviceId = settings.deviceId;
-        if (settings.facingMode) this.state.facingMode = settings.facingMode;
+        const trackSettings = videoTrack.getSettings ? videoTrack.getSettings() : {};
+        if (trackSettings.deviceId) this.state.deviceId = trackSettings.deviceId;
+        if (trackSettings.facingMode) {
+          this.state.facingMode = trackSettings.facingMode;
+          // Intelligent default: mirror front/selfie camera, unmirror rear/environment camera
+          if (options.mirror === undefined) {
+            this.state.mirror = (trackSettings.facingMode === 'user');
+          }
+        }
       }
 
       // Refresh devices with actual labels
@@ -156,6 +164,11 @@ class CameraManager {
     if (nextDevice && nextDevice.deviceId !== this.state.deviceId) {
       this._setStatus('switching');
       try {
+        const isFront = /front|user|selfie/i.test(nextDevice.label);
+        const isBack = /back|rear|environment/i.test(nextDevice.label);
+        if (isFront) this.setMirror(true);
+        else if (isBack) this.setMirror(false);
+
         await this.startCamera({ deviceId: nextDevice.deviceId });
         return { success: true, device: nextDevice };
       } catch (err) {
@@ -165,18 +178,15 @@ class CameraManager {
     }
 
     // Single device or mobile: toggle facing mode
-    if (this.state.facingMode) {
-      const nextFacing = this.state.facingMode === 'environment' ? 'user' : 'environment';
-      this._setStatus('switching');
-      try {
-        await this.startCamera({ facingMode: nextFacing });
-        return { success: true, device: this.getCurrentDevice() };
-      } catch (err) {
-        return { success: false, device: null, reason: 'Only one camera detected' };
-      }
+    const nextFacing = this.state.facingMode === 'environment' ? 'user' : 'environment';
+    this._setStatus('switching');
+    try {
+      this.setMirror(nextFacing === 'user');
+      await this.startCamera({ facingMode: nextFacing, deviceId: null });
+      return { success: true, device: this.getCurrentDevice() };
+    } catch (err) {
+      return { success: false, device: null, reason: 'Only one camera detected' };
     }
-
-    return { success: false, device: null, reason: 'Only one camera detected' };
   }
 
   /**

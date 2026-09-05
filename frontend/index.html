@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>VisionExtract - Real-Time Browser Computer Vision & OCR</title>
   <meta name="description" content="Production-quality real-time computer-vision web application performing continuous YOLO object detection and PaddleOCR text recognition directly from browser camera.">
+  
+  <!-- Mobile & PWA Optimization (iOS Safari & Android Chrome) -->
+  <meta name="theme-color" content="#090c15">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
   
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,7 +108,7 @@
         </div>
 
         <div class="video-container">
-          <video id="cameraVideo" playsinline autoplay muted></video>
+          <video id="cameraVideo" playsinline webkit-playsinline autoplay muted></video>
           <canvas id="overlayCanvas"></canvas>
         </div>
 
