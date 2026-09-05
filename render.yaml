@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: visionextract
+    env: docker
+    plan: starter
+    region: oregon
+    dockerfilePath: Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: OBJECT_DETECTION_ENABLED
+        value: "true"
+      - key: OCR_ENABLED
+        value: "true"
+      - key: INFERENCE_FPS
+        value: "8.0"
+      - key: OCR_FPS
+        value: "3.0"
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.45"
+      - key: DEVICE
+        value: "cpu"
