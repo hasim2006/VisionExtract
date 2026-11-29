@@ -10,18 +10,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/your-username/VisionExtract/actions"><img src="https://img.shields.io/badge/Build-Passing-2ea44f?style=flat-square&logo=github-actions" alt="Build Status"></a>
-  <a href="#automated-testing--synthetic-benchmarks"><img src="https://img.shields.io/badge/Tests-43%2F43%20Passed-brightgreen?style=flat-square" alt="Tests"></a>
-  <a href="#configuration-reference"><img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.14-3776AB?style=flat-square&logo=python" alt="Python"></a>
+  <a href="https://github.com/hasim2006/VisionExtract/actions"><img src="https://img.shields.io/github/actions/workflow/status/hasim2006/VisionExtract/ci.yml?branch=main&style=flat-square&logo=github-actions&label=CI" alt="Build Status"></a>
+  <a href="#automated-testing--synthetic-benchmarks"><img src="https://img.shields.io/badge/Tests-Pytest%20Suite-brightgreen?style=flat-square" alt="Tests"></a>
+  <a href="#configuration-reference"><img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB?style=flat-square&logo=python" alt="Python"></a>
   <a href="#system-architecture--dataflow"><img src="https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square&logo=fastapi" alt="FastAPI"></a>
   <a href="#1-yolov8-object-detection"><img src="https://img.shields.io/badge/YOLOv8-Ultralytics-00599C?style=flat-square" alt="YOLOv8"></a>
   <a href="#2-multi-stage-hybrid-ocr-pipeline"><img src="https://img.shields.io/badge/OCR-PaddleOCR%20%7C%20EasyOCR-FFA500?style=flat-square" alt="OCR"></a>
   <a href="#deployment-guide"><img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker" alt="Docker"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square" alt="License"></a>
 </p>
 
 ---
-Project Link: https://common-publishing-timing-election.trycloudflare.com/
 
 ## Table of Contents
 
