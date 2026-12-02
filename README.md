@@ -511,7 +511,7 @@ All settings can be configured via environment variables or a local `.env` file:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/your-username/VisionExtract.git
+git clone https://github.com/hasim2006/VisionExtract.git
 cd VisionExtract
 
 # 2. Create and activate virtual environment
