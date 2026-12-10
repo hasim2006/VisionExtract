@@ -13,6 +13,16 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Frontend JS Syntax Check
+        run: |
+          shopt -s globstar nullglob
+          for f in frontend/js/**/*.js; do node --check "$f"; done
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

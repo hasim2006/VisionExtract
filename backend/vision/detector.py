@@ -54,6 +54,7 @@ class YOLOObjectDetector(BaseDetector):
         
         try:
             from ultralytics import YOLO
+            # Ultralytics resolves cached weights or auto-downloads official checkpoints if absent locally
             self.model = YOLO(self.model_path)
             # Ensure model is transferred to device
             if hasattr(self.model, "to"):

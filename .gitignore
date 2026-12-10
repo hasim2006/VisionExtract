@@ -59,6 +59,10 @@ venv.bak/
 pip-log.txt
 pip-delete-this-directory.txt
 
+# Model weights (auto-downloaded at runtime by Ultralytics)
+*.pt
+*.pth
+
 # Local tools
 cloudflared.exe
 tempCodeRunnerFile.py
