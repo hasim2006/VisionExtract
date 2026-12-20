@@ -11,6 +11,6 @@ torchvision>=0.29.2
 ultralytics>=8.1.0
 easyocr>=1.7.2
 python-dotenv>=1.0.0
-pytest>=8.0.0
+pytest>=9.2.0
 pytest-asyncio>=0.23.0
 httpx>=0.29.0
