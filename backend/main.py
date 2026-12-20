@@ -63,13 +63,20 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS middleware for local development & cross-origin testing
+# CORS middleware with explicit env-driven allowlist (never wildcard + credentials)
+_default_origins = "http://localhost:8000,http://127.0.0.1:8000"
+_allowed_origins = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", _default_origins).split(",")
+    if origin.strip()
+]
+_allow_credentials = "*" not in _allowed_origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_allowed_origins,
+    allow_credentials=_allow_credentials,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 

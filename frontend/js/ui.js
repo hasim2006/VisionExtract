@@ -104,13 +104,14 @@ class UIController {
 
     if (this.cameraSelectWrapper && this.cameraDeviceSelect) {
       if (devices.length > 1) {
-        let html = '';
+        this.cameraDeviceSelect.innerHTML = '';
         devices.forEach((d, i) => {
-          const selected = d.deviceId === activeDeviceId ? 'selected' : '';
-          const name = d.label || `Camera ${i + 1}`;
-          html += `<option value="${d.deviceId}" ${selected}>${name}</option>`;
+          const opt = document.createElement('option');
+          opt.value = d.deviceId || '';
+          opt.textContent = d.label || `Camera ${i + 1}`;
+          opt.selected = d.deviceId === activeDeviceId;
+          this.cameraDeviceSelect.appendChild(opt);
         });
-        this.cameraDeviceSelect.innerHTML = html;
         this.cameraSelectWrapper.style.display = 'inline-flex';
       } else {
         this.cameraSelectWrapper.style.display = 'none';
